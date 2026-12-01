@@ -1,0 +1,130 @@
+* { 
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: Inter, system-ui, sans-serif; 
+}
+body { 
+    background: #F7F3EA; 
+}
+.warframe header { 
+    background: #16281E; 
+    color: #fff; 
+    padding: 18px 32px; 
+    display: flex; 
+    justify-content: space-between; 
+    font-weight: 800; 
+    font-size: 20px; 
+}
+main { 
+    padding: 24px; 
+    display: grid; 
+    place-items: center; 
+}
+.cardbox1 { 
+    background: #fff; 
+    max-width: 900px; 
+    width: 100%; 
+    border-radius: 24px; 
+    padding: 28px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,.08); 
+}
+.cardbox2 { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 28px; }
+.p1 { 
+    font-size: 36px; 
+    color: #16281E; 
+}
+.p6 { 
+    color: #C74A2B; 
+}
+.p5 { 
+    background: #16281E; 
+    color: #fff; 
+    padding: 6px 12px; 
+    border-radius: 20px; 
+    font-size: 12px; 
+    font-weight: 800; 
+    display: inline-block; 
+    margin: 12px 0; 
+}
+.p2, .p3 { 
+    color: #555; 
+    margin: 10px 0; 
+    line-height: 1.5; 
+}
+.card1 ul { 
+    list-style: none; 
+    margin-top: 16px; 
+}
+.card1 li { 
+    margin: 6px 0; 
+}
+.card2 { 
+    display: flex; 
+    flex-direction: 
+    column; gap: 8px; 
+}
+.card2 label { 
+    font-weight: 700; 
+    font-size: 14px; 
+    margin-top: 8px; 
+}
+.card2 input { 
+    padding: 14px; 
+    border: 2px solid #eee; 
+    border-radius: 12px; 
+    font-size: 16px; 
+    outline: none; 
+}
+.card2 input:focus { 
+    border-color: #16281E; 
+}
+#btnCalcular { 
+    background: #C74A2B; 
+    color: #fff; 
+    border: none; 
+    padding: 16px; 
+    border-radius: 12px; 
+    font-weight: 800; 
+    cursor: pointer; 
+    margin-top: 16px; 
+    font-size: 16px; 
+}
+#btnCalcular:hover { 
+    background: #16281E; 
+}
+.boletim { 
+    background: #F0FDF4; 
+    border: 2px solid #BBF7D0; 
+    border-radius: 18px; 
+    padding: 22px; 
+    margin-top: 24px; 
+}
+.boletim h4 {
+     font-size: 20px; 
+     margin-bottom: 12px; 
+}
+.media-grande { 
+    font-size: 42px; 
+    font-weight: 900; 
+}
+.media-grande span { 
+    color: #16A34A; 
+}
+#status { 
+    font-weight: 800; 
+    margin: 10px 0; 
+}
+.notas-lista {
+     display: flex; 
+     gap: 16px; 
+     flex-wrap: wrap; 
+}
+@media (max-width: 700px) { 
+    .cardbox2 { 
+        grid-template-columns: 1fr; 
+    } 
+}

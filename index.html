@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Nota do Aluno</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="warframe">
+      <header>
+        <span class="logo1">Sistema Escolar</span>
+        <span class="logo2">📚</span>
+      </header>
+      <main>
+      <div class="cardbox1">
+         <div class="cardbox2">
+         <div class="card1">
+            <h1 class="p1">Nota do aluno</h1>
+            <h3>Calcule em <span class="p6">2 segundos sem errar nunca mais.</span></h3>
+            <span class="p5">100% GRÁTIS • SEM CADASTRO</span>
+            <p class="p2">Digite seu nome e suas 3 notas. Eu calculo sua média e te falo na hora se você passou!</p>
+            <p class="p3">Em Nosso sistema já foram feitas mais de 100 avaliações</p>
+            <p><span>A calculadora mais rápida do Brasil. Sem anúncio, sem enrolação. Digita, clica e pronto.</span></p>
+            <p class="p4">📋 Últimas notas calculadas <span id="avaliacoes">0</span></p>
+             <ul>
+            <li>✅ Resultado na hora</li>
+            <li>✅ Histórico salvo automático</li>
+            <li>✅ Funciona no celular e PC</li>
+          </ul>
+        </div>
+        <div class="card2">
+            <label>Nome do aluno</label>
+            <input type="text" placeholder="Ex: Wesley" id="nome">
+
+            <label>Matemática</label>
+            <input type="number" min="0" max="10" step="0.1" placeholder="Nota......." id="n1">
+            <label>Português</label>
+            <input type="number" min="0" max="10" step="0.1" placeholder="Nota......" id="n2">
+            <label>História</label>
+            <input type="number" min="0" max="10" step="0.1" placeholder="Nota......" id="n3">
+
+            <button id="btnCalcular" onclick="calcular()">Calcular minha média →</button>
+            <p id="mensagemErro" style="color:#C74A2B;font-weight:700;display:none;margin-top:10px"></p>
+        </div>
+       </div>
+       <div class="boletim" id="boletim" style="display:none">
+        <h4>Boletim Escolar ✅ - <span id="nomeAluno"></span></h4>
+        <div class="media-grande">Média: <span id="result">0</span></div>
+        <div id="status"></div>
+        <div class="notas-lista">
+          <span id="nota1">Matemática: <b>0</b></span>
+          <span id="nota2">Português: <b>0</b></span>
+          <span id="nota3">História: <b>0</b></span>
+        </div>
+       </div>
+      </div>
+      </main>
+    </div>
+
+<script>
+  let totalAvaliacoes = 0
+
+  function calcular() {
+    const nome = document.getElementById('nome').value.trim() || 'Aluno'
+    const n1 = parseFloat(document.getElementById('n1').value)
+    const n2 = parseFloat(document.getElementById('n2').value)
+    const n3 = parseFloat(document.getElementById('n3').value)
+    const erroEl = document.getElementById('mensagemErro')
+
+    // Validação - esse era o erro que travava
+    if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+      erroEl.textContent = '⚠️ Digite as 3 notas antes de calcular!'
+      erroEl.style.display = 'block'
+      return
+    }
+    erroEl.style.display = 'none'
+
+    const media = (n1 + n2 + n3) / 3
+
+    // Mostra o boletim que estava escondido
+    document.getElementById('boletim').style.display = 'block'
+    document.getElementById('nomeAluno').textContent = nome
+    document.getElementById('result').textContent = media.toFixed(1)
+
+    // AGORA NA ORDEM CERTA
+    document.querySelector('#nota1 b').textContent = n1.toFixed(1)
+    document.querySelector('#nota2 b').textContent = n2.toFixed(1)
+    document.querySelector('#nota3 b').textContent = n3.toFixed(1)
+
+    let status = ''
+    if (media >= 7) status = '✅ APROVADO! Parabéns!'
+    else if (media >= 5) status = '⚠️ RECUPERAÇÃO - Faltam ' + (7 - media).toFixed(1) + ' pontos'
+    else status = '❌ REPROVADO - Faltam ' + (7 - media).toFixed(1) + ' pontos'
+    document.getElementById('status').textContent = status
+
+    totalAvaliacoes++
+    document.getElementById('avaliacoes').textContent = totalAvaliacoes
+  }
+</script>
+</body>
+</html>
